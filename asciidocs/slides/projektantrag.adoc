@@ -1,4 +1,4 @@
-= Doppler Holding – Turmöl Photovoltaik-Datenvisualisierung
+= Doppler Holding – Turmöl
 :author: Hanan Mehic
 :revnumber: 1.0
 :revdate: {docdate}
@@ -15,81 +15,103 @@
 :title-slide-transition: zoom
 :title-slide-transition-speed: fast
 
+== Projektüberblick
+
+[.stretch]
+
+- *Projekt:* Visualisierung von Photovoltaikdaten
+- *Firma:* Doppler Holding – Turmöl
+
+- *Betreuung:* Thomas Stütz
+
+image::turmoel.png[]
+
+
 == Problemstellung
 
-Die Firma *Doppler Holding* betreibt unter der Marke *Turmöl* zahlreiche Tankstellen in Österreich.
-Auf mehreren dieser Standorte wurden in den letzten Jahren *Photovoltaik-Anlagen* installiert, um Energie nachhaltig zu erzeugen und Betriebskosten zu senken.
+* Turmöl-Tankstellen besitzen Photovoltaikanlagen
+* Daten (Leistung, Ertrag, Temperatur) liegen nur tabellarisch vor
+* Keine zentrale, visuelle Auswertung
+* Ineffizienzen bleiben unbemerkt
 
-Derzeit werden die erfassten Anlagendaten (z. B. erzeugte Energie, aktuelle Leistung, Temperatur, Einstrahlung) nur in Rohform gespeichert oder tabellarisch angezeigt.
-Eine strukturierte grafische Auswertung – etwa zur Erkennung von Leistungsabweichungen oder zur Darstellung von Energieerträgen über Zeiträume – fehlt bislang.
+image::photovoltaik.png[]
 
-Dadurch können Abweichungen oder ineffiziente Anlagenkomponenten nicht rechtzeitig erkannt werden, und Entscheidungsträger haben keine intuitive Übersicht über die aktuelle Energieproduktion.
 
 == IST-Zustand
 
-Die aktuellen Messdaten der Photovoltaikanlagen werden in unterschiedlichen Formaten gespeichert, häufig direkt von den Wechselrichtern ausgelesen oder in Datenbanken zwischengespeichert.
-Die Auswertung erfolgt überwiegend manuell mit Tabellenkalkulationsprogrammen (z. B. Excel), was zeitaufwendig und fehleranfällig ist.
-Es existiert keine zentrale Oberfläche, die Daten aller Standorte bündelt oder visuell verständlich darstellt.
+* Messdaten liegen verteilt vor (Excel, lokale Systeme)
+* Keine zentrale Plattform
+* Manuelle Auswertung → zeitaufwendig & fehleranfällig
 
-Außerdem ist die Darstellung historischer Trends nur eingeschränkt möglich, wodurch die Vergleichbarkeit von Anlageneffizienz oder Energieproduktion über mehrere Monate hinweg erschwert wird.
+image::excel.png[]
+
+
 
 == SOLL-Zustand
 
-Ziel des Projekts ist die Entwicklung einer *grafischen Auswertungsplattform* für die Photovoltaikdaten der Turmöl-Tankstellen.
-Das System soll:
-- Daten zentral sammeln und verarbeiten,
-- Erträge und aktuelle Leistungswerte grafisch darstellen (z. B. in Diagrammen),
-- Zeitverläufe, Tages- und Monatsübersichten ermöglichen,
-- und Abweichungen oder Ausfälle visuell hervorheben.
+*Ziel:* Entwicklung einer **grafischen Auswertungsplattform**
 
-Die Lösung soll über eine moderne Benutzeroberfläche verfügen und bei Bedarf um zusätzliche Standorte erweiterbar sein.
+Funktionen:
+
+- Zentrale Datensammlung
+- Grafische Darstellung (z. B. mit Grafana)
+- Zeitverläufe & Trendanalysen
+- Visuelle Warnungen bei Abweichungen
+
+image::grafana.png[]
+
+
 
 == Aufgabenbeschreibung
 
-Das Projekt umfasst:
-- Analyse der bestehenden Datenschnittstellen und -formate
-- Konzeption eines geeigneten Datenmodells
-- Entwicklung einer grafischen Benutzeroberfläche (z. B. mit Grafana)
-- Erstellung von Diagrammen und visuellen Auswertungen
-- Testen und Validieren der Ergebnisse anhand echter Messdaten
+* Analyse der Datenschnittstellen
+* Aufbau eines Datenmodells (InfluxDB)
+* Visualisierung mit Grafana
+* Test & Validierung mit realen Daten
 
-Die Anwendung soll benutzerfreundlich, erweiterbar und wartungsarm sein.
+image::influx.png[]
 
-== Nutzen des Projekts
 
-Das Projekt ermöglicht der *Doppler Holding* eine effiziente und visuelle Überwachung der eigenen Photovoltaikanlagen.
-Dadurch werden:
-- Energieerträge besser nachvollziehbar,
-- Abweichungen schneller erkannt,
-- Entscheidungen über Wartung und Ausbau fundierter getroffen.
 
-Langfristig unterstützt das Projekt das Unternehmen dabei, den Anteil nachhaltiger Energie im Betrieb zu erhöhen und Betriebskosten weiter zu senken.
+== Nutzen
+
+* Effiziente Überwachung der PV-Anlagen
+* Frühzeitige Erkennung von Problemen
+* Gesteigerte Transparenz & Nachhaltigkeit
+* Unterstützung bei datenbasierten Entscheidungen
+
+image::ueberwachung.png[]
+
+
 
 == Konsequenzen bei Nichtdurchführung
 
-Ohne das Projekt bleibt die Auswertung der Anlagendaten weiterhin unübersichtlich und manuell.
-Fehlerhafte oder ineffiziente Anlagenkomponenten könnten unbemerkt bleiben, was zu Energieverlusten und höheren Betriebskosten führt.
-Zudem ginge die Chance verloren, eine moderne und nachhaltige Unternehmensstrategie datenbasiert zu unterstützen.
+* Keine Übersicht über Energieerträge
+* Potenzielle Energieverluste
+* Höhere Betriebskosten
+* Fehlende Grundlage für nachhaltige Planung
 
-== Personelle und finanzielle Rahmenbedingungen
+image::betriebskosten.png[]
 
-*Projektteam:*
-- Hanan Mehic – Projektleitung, Softwareentwicklung und Datenvisualisierung
-- [optional: weitere Teammitglieder]
 
-*Betreuung:*
-- Thomas Stütz
 
-*Ressourcen:*
-- Entwicklungsumgebung: IntelliJ IDEA, GitHub, Docker
-- Hardware: Schul-PCs, ggf. Zugriff auf reale PV-Daten
-- Software: InfluxDB,Grafana
+== Rahmenbedingungen
+
+*Projektteam:* Hanan Mehic, Almin Mahmutovic, Daniel Radpolt
+*Betreuung:* Thomas Stütz
+
+*Tools:*
+- IntelliJ IDEA, GitHub, Docker
+- InfluxDB & Grafana
 
 *Kosten:*
-Das Projekt wird im Rahmen des Schulunterrichts durchgeführt.
-Es entstehen keine zusätzlichen Lizenz- oder Hardwarekosten.
+Keine zusätzlichen Ausgaben (Schulprojekt)
+
+
 
 == Zusammenfassung
 
-Mit diesem Projekt wird eine praxisnahe, nachhaltige und technisch anspruchsvolle Lösung für ein reales Unternehmensszenario der *Doppler Holding* umgesetzt.
-Das Ergebnis soll sowohl einen ökologischen als auch wirtschaftlichen Mehrwert schaffen und den Schülern die Möglichkeit geben, ihr Wissen im Bereich Datenverarbeitung und Visualisierung praktisch anzuwenden.
+* Reales Projektszenario mit nachhaltigem Mehrwert
+* Kombination aus Datenverarbeitung & Visualisierung
+* Förderung von Umweltbewusstsein & technischer Kompetenz
+
